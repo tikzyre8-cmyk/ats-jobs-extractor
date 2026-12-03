@@ -1,6 +1,6 @@
 {
-  "actorSpecification": 1,
-  "type": "object",
+  "actorOutputSchemaVersion": 1,
+  "title": "ATS Career Site Jobs Output",
   "properties": {
     "dataset": {
       "type": "string",
