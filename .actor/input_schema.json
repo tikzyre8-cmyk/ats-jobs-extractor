@@ -1,0 +1,88 @@
+{
+  "title": "ATS Career Site Jobs API Input",
+  "description": "Extract structured, MCP-ready job postings directly from Greenhouse, Lever, Ashby, Workable, SmartRecruiters, and Recruitee public APIs — or pass any company careers URL for automatic ATS discovery.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "sources": {
+      "title": "Career URLs or ATS Boards",
+      "type": "array",
+      "description": "List of ATS board URLs (e.g. https://boards.greenhouse.io/figma, https://jobs.lever.co/palantir, https://jobs.ashbyhq.com/linear), provider:slug tokens (e.g. greenhouse:figma, ashby:linear), or company career page URLs (auto-discovered).",
+      "editor": "stringList",
+      "prefill": [
+        "https://boards.greenhouse.io/figma",
+        "https://jobs.lever.co/palantir",
+        "https://jobs.ashbyhq.com/linear"
+      ],
+      "default": [
+        "https://boards.greenhouse.io/figma",
+        "https://jobs.lever.co/palantir",
+        "https://jobs.ashbyhq.com/linear"
+      ],
+      "sectionCaption": "1. Target Companies & ATS Sources",
+      "sectionDescription": "Supports direct ATS board URLs, provider:slug shorthand, and automatic ATS discovery from company career pages."
+    },
+    "searchKeywords": {
+      "title": "Search Keywords",
+      "type": "array",
+      "description": "Optional keywords to match against job title, department, team, or description (case-insensitive; matches if any keyword is present).",
+      "editor": "stringList",
+      "default": [],
+      "sectionCaption": "2. Filtering & Recency",
+      "sectionDescription": "Narrow results before output so AI agents and workflows receive only relevant roles."
+    },
+    "locationFilter": {
+      "title": "Location Filter",
+      "type": "string",
+      "description": "Optional substring filter on job location (e.g., \"San Francisco\", \"Europe\", \"United States\", \"Remote\").",
+      "editor": "textfield"
+    },
+    "remoteOnly": {
+      "title": "Remote Roles Only",
+      "type": "boolean",
+      "description": "When enabled, returns only roles classified as remote.",
+      "default": false
+    },
+    "postedAfterDays": {
+      "title": "Posted Within Last N Days",
+      "type": "integer",
+      "description": "Optional recency window in days (e.g. 7 or 30). Only jobs posted or updated within this window are returned.",
+      "minimum": 1,
+      "maximum": 365
+    },
+    "includeDescription": {
+      "title": "Include Clean Job Description",
+      "type": "boolean",
+      "description": "Include stripped, token-efficient plain-text job description. Disable for ultra-compact metadata-only output.",
+      "default": true,
+      "sectionCaption": "3. Output & Cost Controls",
+      "sectionDescription": "Optimize token size for MCP/LLM agents and cap maximum billed results."
+    },
+    "maxDescriptionChars": {
+      "title": "Max Description Characters",
+      "type": "integer",
+      "description": "Truncates job descriptions cleanly to control LLM token usage and dataset size.",
+      "default": 1500,
+      "minimum": 100,
+      "maximum": 10000
+    },
+    "maxItems": {
+      "title": "Max Jobs (Cost Cap)",
+      "type": "integer",
+      "description": "Maximum number of jobs to extract across all sources. Acts as a cost-safety cap.",
+      "default": 20,
+      "prefill": 20,
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "concurrency": {
+      "title": "HTTP Concurrency",
+      "type": "integer",
+      "description": "Number of ATS boards queried concurrently.",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 15
+    }
+  },
+  "required": ["sources"]
+}

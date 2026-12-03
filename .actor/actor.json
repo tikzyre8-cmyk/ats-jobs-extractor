@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "ats-jobs-extractor",
+  "title": "ATS Career Site Jobs API (Greenhouse, Lever & Ashby)",
+  "description": "Fast HTTP-first extractor for public ATS job boards (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee). Auto-discovers boards from career URLs and outputs flat MCP-ready JSON.",
+  "version": "1.0",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "categories": ["JOBS", "LEAD_GENERATION", "AI"],
+  "meta": {
+    "templateId": "ts-start"
+  },
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

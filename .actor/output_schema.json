@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "type": "object",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "Extracted ATS Jobs Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_SUMMARY"
+    }
+  }
+}

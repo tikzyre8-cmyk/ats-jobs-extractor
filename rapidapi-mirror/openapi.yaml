@@ -1,0 +1,57 @@
+openapi: 3.1.0
+info:
+  title: ATS Career Site Jobs API
+  version: 1.0.0
+  description: Fast HTTP-first Multi-ATS public jobs extractor supporting Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, and company career page auto-discovery.
+servers:
+  - url: https://ats-jobs-extractor-api.workers.dev
+paths:
+  /v1/jobs:
+    post:
+      summary: Extract normalized job postings from one or more ATS boards or career URLs
+      operationId: extractAtsJobs
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [sources]
+              properties:
+                sources:
+                  type: array
+                  items: { type: string }
+                  example: ["https://boards.greenhouse.io/figma", "https://jobs.ashbyhq.com/linear"]
+                searchKeywords:
+                  type: array
+                  items: { type: string }
+                locationFilter:
+                  type: string
+                remoteOnly:
+                  type: boolean
+                  default: false
+                postedAfterDays:
+                  type: integer
+                includeDescription:
+                  type: boolean
+                  default: true
+                maxDescriptionChars:
+                  type: integer
+                  default: 1500
+                maxItems:
+                  type: integer
+                  default: 20
+      responses:
+        '200':
+          description: Normalized ATS job postings
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  count: { type: integer }
+                  totalMatchedBeforeCap: { type: integer }
+                  jobs:
+                    type: array
+                    items:
+                      type: object

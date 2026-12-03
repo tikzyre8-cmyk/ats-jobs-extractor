@@ -1,0 +1,6 @@
+name = "ats-jobs-extractor-api"
+main = "worker.ts"
+compatibility_date = "2026-01-01"
+
+[vars]
+SERVICE_NAME = "ATS Career Site Jobs API"

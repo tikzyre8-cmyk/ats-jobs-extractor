@@ -1,0 +1,61 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "jobId": { "type": "string", "title": "Job ID" },
+    "atsProvider": { "type": "string", "title": "ATS Provider" },
+    "companySlug": { "type": "string", "title": "Company Slug" },
+    "companyName": { "type": "string", "title": "Company Name" },
+    "title": { "type": "string", "title": "Job Title" },
+    "department": { "type": ["string", "null"], "title": "Department" },
+    "team": { "type": ["string", "null"], "title": "Team" },
+    "location": { "type": ["string", "null"], "title": "Location" },
+    "workplaceType": { "type": "string", "title": "Workplace Type" },
+    "employmentType": { "type": ["string", "null"], "title": "Employment Type" },
+    "salaryMin": { "type": ["number", "null"], "title": "Salary Min" },
+    "salaryMax": { "type": ["number", "null"], "title": "Salary Max" },
+    "salaryCurrency": { "type": ["string", "null"], "title": "Salary Currency" },
+    "salaryInterval": { "type": ["string", "null"], "title": "Salary Interval" },
+    "postedAt": { "type": ["string", "null"], "title": "Posted At" },
+    "updatedAt": { "type": ["string", "null"], "title": "Updated At" },
+    "applyUrl": { "type": "string", "title": "Apply URL" },
+    "sourceBoardUrl": { "type": "string", "title": "Source Board URL" },
+    "descriptionText": { "type": ["string", "null"], "title": "Description Text" },
+    "scrapedAt": { "type": "string", "title": "Scraped At" }
+  },
+  "views": {
+    "overview": {
+      "title": "Jobs Overview",
+      "transformation": {
+        "fields": [
+          "title",
+          "companyName",
+          "atsProvider",
+          "workplaceType",
+          "location",
+          "department",
+          "salaryMin",
+          "salaryMax",
+          "salaryCurrency",
+          "postedAt",
+          "applyUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": { "label": "Job Title", "format": "text" },
+          "companyName": { "label": "Company", "format": "text" },
+          "atsProvider": { "label": "ATS", "format": "text" },
+          "workplaceType": { "label": "Workplace", "format": "text" },
+          "location": { "label": "Location", "format": "text" },
+          "department": { "label": "Department", "format": "text" },
+          "salaryMin": { "label": "Min Salary", "format": "number" },
+          "salaryMax": { "label": "Max Salary", "format": "number" },
+          "salaryCurrency": { "label": "Currency", "format": "text" },
+          "postedAt": { "label": "Posted At", "format": "date" },
+          "applyUrl": { "label": "Apply Link", "format": "link" }
+        }
+      }
+    }
+  }
+}
