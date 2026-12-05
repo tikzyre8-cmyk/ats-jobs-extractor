@@ -4,7 +4,7 @@ Extract clean, normalized, MCP-ready job postings directly from company ATS boar
 
 Built by **Apex Automation Labs** for **AI coding/recruiting agents (MCP)**, **n8n & Make.com hiring-signal workflows**, **B2B sales intelligence teams**, and **job board aggregators** that want direct-from-employer postings with structured salaries and flat JSON.
 
-### Verified Apify Cloud Benchmark (128 MB RAM)
+## Verified Apify Cloud Benchmark (128 MB RAM)
 - **Live Cloud Run (`pG0M6gG6DrGvNj47J`):** Queried 3 live ATS boards (`boards.greenhouse.io/figma`, `jobs.lever.co/palantir`, `jobs.ashbyhq.com/linear`), matched 470 open roles and pushed 20 normalized postings in **3.39s total**.
 - **Memory Footprint:** **75.1 MB peak RAM** (`44.6 MB` average) inside a `128 MB` container.
 - **Compute Efficiency:** **`0.0001177` Compute Units** (`~0.0059 CU / 1,000 jobs`, **\$0.000230** platform cost, **99.4%+ net compute margin**).

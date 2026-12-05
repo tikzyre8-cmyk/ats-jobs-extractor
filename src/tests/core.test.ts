@@ -71,7 +71,14 @@ test('inferWorkplaceType classifies remote, hybrid, onsite, and unknown accurate
   assert.equal(inferWorkplaceType(null, 'Berlin, Germany', 'Account Executive', null), 'unknown');
 });
 
-test('validateInput enforces strict types and produces actionable errors', () => {
+test('validateInput enforces strict types, defaults on {}, and produces actionable errors', () => {
+  const defaults = validateInput({});
+  assert.equal(defaults.sources.length, 3);
+  assert.equal(defaults.maxItems, 20);
+
+  const explicitEmpty = validateInput({ sources: [] });
+  assert.equal(explicitEmpty.sources.length, 0);
+
   const valid = validateInput({ sources: ['greenhouse:figma'], maxItems: 50 });
   assert.equal(valid.maxItems, 50);
   assert.deepEqual(valid.sources, ['greenhouse:figma']);

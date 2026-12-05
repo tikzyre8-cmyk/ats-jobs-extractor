@@ -22,6 +22,12 @@ function parseOptionalInt(
   return value;
 }
 
+export const DEFAULT_SOURCES: readonly string[] = [
+  'https://boards.greenhouse.io/figma',
+  'https://jobs.lever.co/palantir',
+  'https://jobs.ashbyhq.com/linear',
+];
+
 /**
  * Validates and normalizes Actor input with clear, actionable fix hints on malformed values.
  */
@@ -34,7 +40,7 @@ export function validateInput(raw: ExtractInput | null | undefined): ValidatedEx
 
   const input = raw ?? {};
 
-  let sources: string[] = [];
+  let sources: string[] = [...DEFAULT_SOURCES];
   if (input.sources !== undefined) {
     if (!Array.isArray(input.sources)) {
       throw new InputValidationError(
